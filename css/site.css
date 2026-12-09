@@ -1,7 +1,9 @@
 /* ============================================================
-   STARKPAD — shared shell + components
-   Graphite panels · ivory type · silver hairlines · one cobalt accent
-   Editorial, hairline-ruled. No card grids, no gradients (chart fill excepted).
+   STARKPAD — shared shell + components · V2
+   Midnight graphite · warm off-white · metallic silver hairlines ·
+   muted champagne (editorial markers) · electric blue (actions/data).
+   Hairline-ruled, minimal radius. No glass, no glow, no gradient fills
+   (the subtle chart-area fill in home.js excepted).
    ============================================================ */
 
 /* ---------- layout primitives ---------- */
@@ -20,17 +22,17 @@
 .demotag{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);border:1px solid var(--line);border-radius:4px;padding:2px 7px}
 
 /* ---------- ticker ---------- */
-.ticker{background:var(--bg-deep);border-bottom:1px solid var(--line);height:30px;overflow:hidden;position:relative}
-.ticker-track{display:flex;white-space:nowrap;position:absolute;top:0;left:0;height:30px;align-items:center;animation:tickmove 70s linear infinite;will-change:transform}
+.ticker{background:var(--bg-deep);border-bottom:1px solid var(--line);height:27px;overflow:hidden;position:relative}
+.ticker-track{display:flex;white-space:nowrap;position:absolute;top:0;left:0;height:27px;align-items:center;animation:tickmove 70s linear infinite;will-change:transform}
 .ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker .tk{display:inline-flex;align-items:center;gap:7px;padding:0 22px;font-family:var(--mono);font-size:11px;color:var(--ink-2);border-right:1px solid var(--line)}
+.ticker .tk{display:inline-flex;align-items:center;gap:7px;padding:0 20px;font-family:var(--mono);font-size:10.5px;color:var(--silver);border-right:1px solid var(--line)}
 .ticker .tk b{color:var(--ink);font-weight:500}
 .ticker .tk .age{color:var(--dim);font-size:10px}
 .ticker .tk .av .artwrap{border-radius:3px}
 
 /* ---------- masthead ---------- */
-.masthead{position:sticky;top:0;z-index:120;background:rgba(14,15,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.masthead{position:sticky;top:0;z-index:120;background:rgba(10,11,14,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .masthead-in{max-width:var(--maxw);margin:0 auto;padding:0 28px;height:var(--head-h);display:flex;align-items:center;gap:26px}
 .wm{display:flex;align-items:center;gap:10px;flex:none}
 .wm svg{width:24px;height:24px;flex:none}
@@ -41,7 +43,7 @@
 .mainnav a{position:relative;font-size:13.5px;font-weight:600;color:var(--dim);padding:8px 11px;white-space:nowrap;transition:color .15s}
 .mainnav a:hover{color:var(--ink)}
 .mainnav a.active{color:var(--ink)}
-.mainnav a.active::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;background:var(--accent)}
+.mainnav a.active::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:1px;background:var(--champ)}
 .head-right{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
 
 /* ---------- buttons ---------- */
@@ -49,6 +51,8 @@
 .btn-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:13.5px;font-weight:600;padding:9px 18px;transition:border-color .15s,background .15s;white-space:nowrap}
 .btn-ghost:hover{border-color:var(--line-3);background:var(--panel-2)}
+.btn-champ{background:transparent;color:var(--champ);border:1px solid var(--champ-line);border-radius:var(--r-sm);font-size:13.5px;font-weight:600;padding:9px 18px;transition:background .15s,border-color .15s;white-space:nowrap}
+.btn-champ:hover{background:var(--champ-soft);border-color:var(--champ)}
 .btn-dark{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:var(--r-sm);font-size:13.5px;font-weight:700;padding:9px 18px;transition:opacity .15s;white-space:nowrap}
 .btn-dark:hover{opacity:.88}
 .btn-mint{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:var(--r-sm);font-size:14px;font-weight:700;padding:11px 20px;display:inline-flex;align-items:center;gap:9px;transition:background .15s;white-space:nowrap}
@@ -78,7 +82,7 @@
 .gs-row:hover{background:var(--panel-3)}
 .gs-name{font-size:13px;font-weight:600}
 .gs-sub{font-size:11.5px;color:var(--dim);margin-left:auto;text-align:right;font-family:var(--mono);font-size:10.5px}
-.gs-av{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:6px;font-size:12px;font-weight:700}
+.gs-av{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--panel-3);color:var(--champ);border:1px solid var(--line-2);border-radius:var(--r-sm);font-family:var(--disp);font-size:14px;font-weight:700}
 .gs-none{padding:16px 14px;font-size:12.5px;color:var(--dim)}
 
 /* ---------- notifications panel ---------- */
@@ -110,11 +114,11 @@
 .modal .m-sub{font-size:12.5px;color:var(--dim);line-height:1.65;margin-bottom:18px}
 .wallet-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;margin-bottom:10px;color:var(--ink);transition:border-color .15s}
 .wallet-row:hover{border-color:var(--accent-line)}
-.wic{width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:9px;font-family:var(--disp);font-size:19px;font-weight:700;color:var(--accent)}
+.wic{width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--champ-soft);border:1px solid var(--champ-line);border-radius:var(--r-sm);font-family:var(--disp);font-size:19px;font-weight:700;color:var(--champ)}
 .wn{font-size:14.5px;font-weight:700;display:block}
 .ws{font-size:11.5px;color:var(--dim);display:block}
 .warr{margin-left:auto;color:var(--dim);font-size:16px}
-.modal .warn{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--inset);color:var(--ink-2);font-family:var(--mono);font-size:10.5px;line-height:1.7;padding:11px 13px;border-radius:var(--r-sm);margin-top:8px;min-height:0}
+.modal .warn{border:1px solid var(--line);border-left:2px solid var(--champ);background:var(--inset);color:var(--ink-2);font-family:var(--mono);font-size:10.5px;line-height:1.7;padding:11px 13px;border-radius:var(--r-sm);margin-top:8px;min-height:0}
 .modal .warn:empty{display:none}
 
 /* ---------- page head / editorial blocks ---------- */
@@ -163,14 +167,14 @@
 .curve-cell{min-width:130px}
 .curve-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-bottom:6px}
 .track{height:3px;background:var(--panel-3);border-radius:99px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.ekubo-note{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.track i{display:block;height:100%;background:var(--champ);border-radius:99px}
+.ekubo-note{font-family:var(--mono);font-size:11px;color:var(--champ)}
 
 /* ---------- footer ---------- */
 .sitefoot{border-top:1px solid var(--line-2);margin-top:72px;background:var(--bg-deep)}
 .foot-in{max-width:var(--maxw);margin:0 auto;padding:44px 28px 0;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px}
 .foot-brand p{font-size:12.5px;color:var(--dim);line-height:1.65;max-width:280px;margin:14px 0 0}
-.foot-col h4{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.foot-col h4{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--champ);margin-bottom:14px}
 .foot-col a{display:block;font-size:13.5px;color:var(--ink-2);padding:4px 0}
 .foot-col a:hover{color:var(--ink)}
 .foot-col .fl-line{display:block;font-size:12.5px;color:var(--ink-2);padding:4px 0;font-family:var(--mono);font-size:11.5px}
@@ -179,7 +183,7 @@
 /* ---------- mobile bottom nav ---------- */
 #bottomNav{display:none}
 @media (max-width:900px){
-  #bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;background:rgba(10,11,13,.96);border-top:1px solid var(--line-2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  #bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;background:rgba(10,11,14,.97);border-top:1px solid var(--line-2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   #bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--dim);padding:6px 0 2px;border-radius:8px}
   #bottomNav a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   #bottomNav a.active{color:var(--accent)}

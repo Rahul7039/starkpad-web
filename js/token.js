@@ -34,7 +34,7 @@ function mdCell(l, v, cls, extra){ return '<div class="md-cell"><label>'+l+'</la
 function renderDetail(){
   var t = state.token; if(!t) return;
   var chg24 = t.chg*3.1 - 2, fees = t.vol*0.01;
-  var statusPill = t.grad ? '<span class="pill live"><span style="color:var(--accent)">&#9632;</span> Graduated</span>' : '<span class="pill live">On curve &middot; '+t.curve.toFixed(0)+'%</span>';
+  var statusPill = t.grad ? '<span class="pill live"><span style="color:var(--champ)">&#9632;</span> Graduated</span>' : '<span class="pill live">On curve &middot; '+t.curve.toFixed(0)+'%</span>';
   var html = "";
   html += '<div class="dhead"><div class="dart">'+artMedia(t,64)+'</div><div style="flex:1;min-width:230px">' +
     '<div class="dname">'+esc(t.name)+'<span class="q">/ '+state.currency+'</span>' + (t.verified?CHECK:"") + '</div>' +

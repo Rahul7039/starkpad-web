@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STARKPAD — The Starknet Launchpad</title>
 <meta name="description" content="STARKPAD (codename) — a token launchpad on Starknet. Fixed supply, a public bonding curve, liquidity that locks itself. Starknet Sepolia preview, demo data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233B6DFF'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23F2EEE3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232E6BFF'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23F4EFE6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/home.css">
@@ -15,39 +15,77 @@
 
 <main class="wrap">
 
-  <!-- ================= LIVE MARKET HERO ================= -->
-  <section class="hero">
-    <div class="hero-main">
-      <div class="hero-head" id="heroHead"><!-- filled by home.js --></div>
-      <div class="hero-chartwrap">
-        <canvas id="heroChart"></canvas>
-        <div class="tf-chips" id="tfChips">
-          <button data-tf="24h">24H</button>
-          <button data-tf="7d" class="active">7D</button>
-          <button data-tf="30d">30D</button>
-        </div>
-      </div>
-      <div class="hero-stats" id="heroStats"><!-- filled by home.js --></div>
+  <!-- ================= HERO ================= -->
+  <section class="phero">
+    <div class="phero-art" aria-hidden="true">
+      <svg class="phero-drift" viewBox="0 0 920 760" fill="none" preserveAspectRatio="xMidYMid meet">
+        <!-- orbital rings -->
+        <circle cx="618" cy="338" r="118" stroke="rgba(185,189,199,.20)" stroke-width="1"/>
+        <circle cx="618" cy="338" r="208" stroke="rgba(185,189,199,.13)" stroke-width="1"/>
+        <circle cx="618" cy="338" r="298" stroke="rgba(185,189,199,.09)" stroke-width="1" stroke-dasharray="2 7"/>
+        <circle cx="618" cy="338" r="392" stroke="rgba(185,189,199,.06)" stroke-width="1"/>
+        <!-- orbit points -->
+        <circle cx="736" cy="338" r="3" fill="#B9BDC7" opacity=".8"/>
+        <circle cx="618" cy="130" r="2.5" fill="#B9BDC7" opacity=".55"/>
+        <circle cx="322" cy="428" r="2.5" fill="#B9BDC7" opacity=".4"/>
+        <circle cx="880" cy="212" r="3" fill="#2E6BFF"/>
+        <!-- faint vertical hairlines -->
+        <line x1="150" y1="60" x2="150" y2="700" stroke="rgba(244,239,230,.045)"/>
+        <line x1="470" y1="60" x2="470" y2="700" stroke="rgba(244,239,230,.045)"/>
+        <line x1="790" y1="60" x2="790" y2="700" stroke="rgba(244,239,230,.045)"/>
+        <!-- the bonding curve -->
+        <path d="M96 668 C 340 656, 520 612, 648 486 C 748 388, 812 268, 866 128" stroke="#C8A96E" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- curve ticks -->
+        <line x1="96" y1="660" x2="96" y2="678" stroke="rgba(185,189,199,.4)"/>
+        <line x1="470" y1="600" x2="470" y2="618" stroke="rgba(185,189,199,.3)"/>
+        <line x1="700" y1="428" x2="700" y2="446" stroke="rgba(185,189,199,.3)"/>
+        <!-- arc end point -->
+        <circle cx="866" cy="128" r="11" stroke="rgba(46,107,255,.45)" stroke-width="1"/>
+        <circle cx="866" cy="128" r="4.5" fill="#2E6BFF"/>
+        <!-- mono annotations -->
+        <text x="96" y="706" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="2.5" fill="#8E939E">CURVE — 79.31%</text>
+        <text x="700" y="472" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="2.5" fill="#8E939E">RESERVE — 20.69%</text>
+        <text x="700" y="96" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="2.5" fill="#C8A96E">GRADUATION → EKUBO</text>
+      </svg>
     </div>
-
-    <aside class="hero-rail">
-      <div class="micro rail-label">The pad in numbers <span class="demotag">Demo data</span></div>
-      <div id="padStats"><!-- filled by home.js --></div>
-      <div class="launch-block">
-        <h3>Launch a token</h3>
-        <p>Fixed supply. Zero creator allocation. Liquidity that locks itself.</p>
-        <a class="btn-mint" href="launch/">Open Launch Studio <span class="arr">&rarr;</span></a>
+    <div class="phero-copy">
+      <div class="phero-eyebrow rise"><span class="mono">Starknet Sepolia — Preview</span><span class="demotag">Demo data</span></div>
+      <h1 class="phero-h rise rise-1">Every token<br>deserves a <em>fair</em><br>launch.</h1>
+      <p class="phero-sub rise rise-2">A launchpad with its terms locked in advance — fixed supply, zero creator allocation, and liquidity that locks itself at graduation.</p>
+      <div class="phero-ctas rise rise-3">
+        <a class="btn-primary" href="launch/">Launch a token</a>
+        <a class="btn-ghost" href="discover.html">Explore the board</a>
       </div>
-    </aside>
+      <div class="phero-proof mono rise rise-3">1,000,000,000 fixed supply &nbsp;·&nbsp; 0% creator allocation &nbsp;·&nbsp; LP locked forever</div>
+    </div>
   </section>
 
-  <!-- ================= TRENDING INDEX ================= -->
-  <section class="section">
-    <div class="sec-head">
-      <div>
-        <div class="micro">The index</div>
-        <h2 class="sec-h">Trending on <em>the pad</em></h2>
+  <!-- ================= 01 · LIVE MARKET ================= -->
+  <section class="section market">
+    <div class="sec-label"><span class="mono sec-no">01</span><span class="micro">Live market</span><span class="demotag">Demo data</span></div>
+    <div class="hero-head" id="heroHead"><!-- filled by home.js --></div>
+    <div class="hero-chartwrap">
+      <canvas id="heroChart"></canvas>
+      <div class="tf-chips" id="tfChips">
+        <button data-tf="24h">24H</button>
+        <button data-tf="7d" class="active">7D</button>
+        <button data-tf="30d">30D</button>
       </div>
+    </div>
+    <div class="hero-stats" id="heroStats"><!-- filled by home.js --></div>
+  </section>
+
+  <!-- ================= THE PAD IN NUMBERS ================= -->
+  <section class="padband">
+    <div class="sec-label"><span class="micro">The pad in numbers</span><span class="demotag">Demo data</span></div>
+    <div id="padStats"><!-- filled by home.js --></div>
+  </section>
+
+  <!-- ================= 02 · TRENDING INDEX ================= -->
+  <section class="section">
+    <div class="sec-label"><span class="mono sec-no">02</span><span class="micro">The index</span></div>
+    <div class="sec-head">
+      <h2 class="sec-h">Trending on <em>the pad</em></h2>
       <a class="sec-link" href="discover.html">Full board &rarr;</a>
     </div>
     <div class="table-scroll">
@@ -61,34 +99,30 @@
     </div>
   </section>
 
-  <!-- ================= ACTIVITY + GRADUATION ================= -->
+  <!-- ================= 03 · ACTIVITY + GRADUATION ================= -->
   <section class="duo">
     <div class="duo-col">
+      <div class="sec-label"><span class="mono sec-no">03</span><span class="micro">Live activity</span></div>
       <div class="sec-head">
-        <div>
-          <div class="micro">Live activity</div>
-          <h2 class="sec-h sm">The <em>tape</em></h2>
-        </div>
+        <h2 class="sec-h sm">The <em>tape</em></h2>
         <span class="pill live">Live feed</span>
       </div>
       <div class="tape" id="tapeList"><!-- filled by home.js --></div>
     </div>
     <div class="duo-col">
+      <div class="sec-label"><span class="micro">Closest to graduation</span></div>
       <div class="sec-head">
-        <div>
-          <div class="micro">Closest to graduation</div>
-          <h2 class="sec-h sm">Almost <em>there</em></h2>
-        </div>
+        <h2 class="sec-h sm">Almost <em>there</em></h2>
       </div>
       <div id="gradList"><!-- filled by home.js --></div>
       <p class="proof-note grad-note">At 5 STRK raised (testnet placeholder), the token graduates to Ekubo — LP locked forever.</p>
     </div>
   </section>
 
-  <!-- ================= THE SPLIT ================= -->
+  <!-- ================= 04 · THE SPLIT ================= -->
   <section class="split">
     <div class="split-left">
-      <div class="micro">The split — locked by the contract</div>
+      <div class="sec-label"><span class="mono sec-no">04</span><span class="micro">The split — locked by the contract</span></div>
       <div class="split-big">1<em>%</em></div>
       <p class="split-sub">One fee on every trade. No hidden cuts, no admin withdrawal — the split below is the whole economics of the pad.</p>
     </div>
@@ -117,6 +151,37 @@
         <div class="tm-row"><span class="tm-k">At graduation</span><span class="tm-v">Ekubo pool · LP locked forever</span></div>
       </div>
     </div>
+  </section>
+
+  <!-- ================= 05 · BUILT ON STARKNET ================= -->
+  <section class="section eco">
+    <div class="sec-label"><span class="mono sec-no">05</span><span class="micro">Built on Starknet</span></div>
+    <h2 class="sec-h">Quiet rules, <em>enforced</em> on-chain</h2>
+    <div class="eco-grid">
+      <div class="eco-col">
+        <div class="eco-k mono">Starknet Sepolia</div>
+        <h3>A preview, honestly labelled</h3>
+        <p>The pad runs on Starknet Sepolia with demo data. There is nothing to sign yet — explore the board, the curve and the Launch Studio before any deploy.</p>
+      </div>
+      <div class="eco-col">
+        <div class="eco-k mono">Graduation</div>
+        <h3>On to Ekubo, locked</h3>
+        <p>At 5 STRK raised — a testnet placeholder — the curve closes and the token graduates to Ekubo. The liquidity position is locked forever.</p>
+      </div>
+      <div class="eco-col">
+        <div class="eco-k mono">Every launch</div>
+        <h3>Terms no one can bend</h3>
+        <p>Supply, the fee split and the zero creator allocation are fixed by the contract for every token. There is no admin withdrawal function.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="cta-band">
+    <div class="micro">Launch Studio</div>
+    <h2 class="cta-h">Launch <em>yours.</em></h2>
+    <p class="cta-sub">Fixed supply. Zero creator allocation. Liquidity that locks itself.</p>
+    <a class="btn-primary cta-btn" href="launch/">Open Launch Studio <span aria-hidden="true">&rarr;</span></a>
   </section>
 
 </main>

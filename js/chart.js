@@ -32,8 +32,9 @@ function mountChart(t){
   fc.hover = -1; fc.series = null; fc.mode = "canvas";
   buildFallback(t, mount);
 }
-function chartUp(){ return (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "").trim() || "#3B6DFF"; }
-function chartDown(){ return (getComputedStyle(document.documentElement).getPropertyValue("--red") || "").trim() || "#C14E42"; }
+function chartUp(){ return (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "").trim() || "#2E6BFF"; }
+function chartDown(){ return (getComputedStyle(document.documentElement).getPropertyValue("--red") || "").trim() || "#C4553B"; }
+function chartCandleUp(){ return (getComputedStyle(document.documentElement).getPropertyValue("--up") || "").trim() || "#63A87C"; }
 function chartInk(){ return (getComputedStyle(document.documentElement).getPropertyValue("--ink") || "").trim() || "#101014"; }
 
 function genSeries(t){
@@ -208,7 +209,7 @@ function drawChart(){
   cv.width = W*dpr; cv.height = H*dpr;
   var ctx = cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
   var LT = document.documentElement.getAttribute("data-theme")==="light";
-  ctx.fillStyle = LT ? "#FFFEFA" : "#121316"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = LT ? "#FFFEFA" : "#101218"; ctx.fillRect(0,0,W,H);
   var O=[],Hh=[],L=[],C=[],V=[],i;
   for(i=0;i<n;i++){ O.push(conv(data[i].o)); Hh.push(conv(data[i].h)); L.push(conv(data[i].l)); C.push(conv(data[i].c)); V.push(data[i].v); }
   var sma = fc.ind.sma ? smaOf(C,20) : null, ema = fc.ind.ema ? emaOf(C,12) : null;
@@ -226,7 +227,7 @@ function drawChart(){
   function X(i){ return i*stepX + stepX/2; }
   function Y(p){ return 8 + (max-p)/span*(priceH-16); }
   /* grid */
-  ctx.strokeStyle = LT ? "#E7E5DF" : "#232428"; ctx.lineWidth = 1; ctx.fillStyle = "#6E6E75";
+  ctx.strokeStyle = LT ? "#E7E5DF" : "rgba(185,189,199,.13)"; ctx.lineWidth = 1; ctx.fillStyle = "#8E939E";
   ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
   for(var g=0; g<=4; g++){ var gy = 8 + (priceH-16)*g/4, gp = max - span*g/4;
     ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(plotW,gy); ctx.stroke();
@@ -239,7 +240,7 @@ function drawChart(){
   /* volume */
   if(fc.ind.vol){ var vmax = 0; for(i=0;i<n;i++) if(V[i]>vmax) vmax = V[i];
     for(i=0;i<n;i++){ var upv = C[i] >= O[i], vh = Math.max(1, V[i]/vmax*(volH-6));
-      ctx.fillStyle = upv ? "rgba(59,109,255,.45)" : "rgba(200,90,80,.5)";
+      ctx.fillStyle = upv ? "rgba(99,168,124,.45)" : "rgba(196,85,59,.5)";
       ctx.fillRect(X(i)-bw/2, plotH-vh, bw, vh); } }
   /* series by type */
   var pts = []; for(i=0;i<n;i++) pts.push(srcVal(O[i],Hh[i],L[i],C[i]));
@@ -247,47 +248,47 @@ function drawChart(){
   function linePath(values){ ctx.beginPath(); for(var j=0;j<n;j++){ var x = X(j), y = Y(values[j]); if(j===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); } }
   function stepPath(values){ ctx.beginPath(); for(var j=0;j<n;j++){ var x = X(j), y = Y(values[j]); if(j===0) ctx.moveTo(x,y); else { ctx.lineTo(x, Y(values[j-1])); ctx.lineTo(x,y); } } }
   if(fc.type === "candles" || fc.type === "hollow"){
-    for(i=0;i<n;i++){ var col = up(i) ? chartUp() : chartDown(), x = X(i);
+    for(i=0;i<n;i++){ var col = up(i) ? chartCandleUp() : chartDown(), x = X(i);
       ctx.strokeStyle = col; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, Y(Hh[i])); ctx.lineTo(x, Y(L[i])); ctx.stroke();
       var yO = Y(O[i]), yC = Y(C[i]), top = Math.min(yO,yC), hgt = Math.max(1.5, Math.abs(yC-yO));
       if(fc.type === "candles"){ ctx.fillStyle = col; ctx.fillRect(x-bw/2, top, bw, hgt); }
-      else if(up(i)){ ctx.fillStyle = "#121316"; ctx.fillRect(x-bw/2, top, bw, hgt); ctx.strokeStyle = col; ctx.strokeRect(x-bw/2, top, bw, hgt); }
+      else if(up(i)){ ctx.fillStyle = "#101218"; ctx.fillRect(x-bw/2, top, bw, hgt); ctx.strokeStyle = col; ctx.strokeRect(x-bw/2, top, bw, hgt); }
       else { ctx.fillStyle = col; ctx.fillRect(x-bw/2, top, bw, hgt); } }
   } else if(fc.type === "bars" || fc.type === "hlc"){
     ctx.lineWidth = 1.2;
-    for(i=0;i<n;i++){ var col2 = up(i) ? chartUp() : chartDown(), x2 = X(i), tk = Math.max(2, stepX*0.34);
+    for(i=0;i<n;i++){ var col2 = up(i) ? chartCandleUp() : chartDown(), x2 = X(i), tk = Math.max(2, stepX*0.34);
       ctx.strokeStyle = col2; ctx.beginPath();
       ctx.moveTo(x2, Y(Hh[i])); ctx.lineTo(x2, Y(L[i]));
       if(fc.type === "bars"){ ctx.moveTo(x2-tk, Y(O[i])); ctx.lineTo(x2, Y(O[i])); }
       ctx.moveTo(x2, Y(C[i])); ctx.lineTo(x2+tk, Y(C[i])); ctx.stroke(); }
   } else if(fc.type === "columns"){
-    for(i=0;i<n;i++){ ctx.fillStyle = up(i) ? "rgba(59,109,255,.75)" : "rgba(200,90,80,.8)";
+    for(i=0;i<n;i++){ ctx.fillStyle = up(i) ? "rgba(99,168,124,.75)" : "rgba(196,85,59,.8)";
       var yTop = Y(pts[i]); ctx.fillRect(X(i)-bw/2, yTop, bw, Math.max(1, priceH-yTop)); }
   } else if(fc.type === "hlcarea"){
     ctx.beginPath();
     for(i=0;i<n;i++){ var xh = X(i); if(i===0) ctx.moveTo(xh, Y(Hh[i])); else ctx.lineTo(xh, Y(Hh[i])); }
     for(i=n-1;i>=0;i--) ctx.lineTo(X(i), Y(L[i]));
-    ctx.closePath(); ctx.fillStyle = "rgba(59,109,255,.09)"; ctx.fill();
-    ctx.strokeStyle = "rgba(59,109,255,.5)"; ctx.lineWidth = 1; linePath(C); ctx.stroke();
+    ctx.closePath(); ctx.fillStyle = "rgba(46,107,255,.09)"; ctx.fill();
+    ctx.strokeStyle = "rgba(46,107,255,.5)"; ctx.lineWidth = 1; linePath(C); ctx.stroke();
   } else if(fc.type === "area"){
     linePath(pts); ctx.save(); ctx.lineTo(X(n-1), priceH); ctx.lineTo(X(0), priceH); ctx.closePath();
-    var gr = ctx.createLinearGradient(0,0,0,priceH); gr.addColorStop(0,"rgba(59,109,255,.30)"); gr.addColorStop(1,"rgba(59,109,255,0)");
+    var gr = ctx.createLinearGradient(0,0,0,priceH); gr.addColorStop(0,"rgba(46,107,255,.30)"); gr.addColorStop(1,"rgba(46,107,255,0)");
     ctx.fillStyle = gr; ctx.fill(); ctx.restore();
     ctx.strokeStyle = chartUp(); ctx.lineWidth = 1.6; linePath(pts); ctx.stroke();
   } else if(fc.type === "baseline"){
     var base = pts[0], yb = Y(base);
     ctx.save(); ctx.beginPath(); ctx.rect(0,0,plotW,yb); ctx.clip();
     linePath(pts); ctx.lineTo(X(n-1), yb); ctx.lineTo(X(0), yb); ctx.closePath();
-    ctx.fillStyle = "rgba(59,109,255,.16)"; ctx.fill(); ctx.restore();
+    ctx.fillStyle = "rgba(46,107,255,.16)"; ctx.fill(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.rect(0,yb,plotW,priceH-yb); ctx.clip();
     linePath(pts); ctx.lineTo(X(n-1), yb); ctx.lineTo(X(0), yb); ctx.closePath();
-    ctx.fillStyle = "rgba(200,90,80,.16)"; ctx.fill(); ctx.restore();
-    ctx.strokeStyle = "#3A3A3F"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(0,yb); ctx.lineTo(plotW,yb); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(196,85,59,.16)"; ctx.fill(); ctx.restore();
+    ctx.strokeStyle = "rgba(185,189,199,.35)"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(0,yb); ctx.lineTo(plotW,yb); ctx.stroke(); ctx.setLineDash([]);
     ctx.strokeStyle = chartUp(); ctx.lineWidth = 1.6; linePath(pts); ctx.stroke();
   } else { /* line / markers / step */
     var stroke = chartUp();
-    if(fc.lineStyle === "gradient"){ var lg2 = ctx.createLinearGradient(0,0,plotW,0); lg2.addColorStop(0,"#8FB0FF"); lg2.addColorStop(1,chartUp()); stroke = lg2; }
+    if(fc.lineStyle === "gradient"){ var lg2 = ctx.createLinearGradient(0,0,plotW,0); lg2.addColorStop(0,"#7EA2FF"); lg2.addColorStop(1,chartUp()); stroke = lg2; }
     ctx.strokeStyle = stroke; ctx.lineWidth = 1.6;
     if(fc.type === "step") stepPath(pts); else linePath(pts);
     ctx.stroke();
@@ -296,13 +297,13 @@ function drawChart(){
   /* indicators */
   function indLine(arr, color, width){ if(!arr) return; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
     var started = false; for(var j=0;j<n;j++){ if(arr[j] === null) continue; var x = X(j), y = Y(arr[j]); if(!started){ ctx.moveTo(x,y); started = true; } else ctx.lineTo(x,y); } ctx.stroke(); }
-  indLine(bbU, "rgba(130,160,255,.5)", 1); indLine(bbL, "rgba(130,160,255,.5)", 1); indLine(bbM, "rgba(130,160,255,.35)", 1);
-  indLine(sma, "#8B867B", 1.2); indLine(ema, chartInk(), 1.2);
+  indLine(bbU, "rgba(126,162,255,.5)", 1); indLine(bbL, "rgba(126,162,255,.5)", 1); indLine(bbM, "rgba(126,162,255,.35)", 1);
+  indLine(sma, "rgba(200,169,110,.8)", 1.2); indLine(ema, chartInk(), 1.2);
   /* last price tag */
   var lastC = C[n-1], prevC = n > 1 ? C[n-2] : lastC, yLast = Y(lastC);
-  ctx.strokeStyle = lastC >= prevC ? "rgba(59,109,255,.4)" : "rgba(200,90,80,.4)";
+  ctx.strokeStyle = lastC >= prevC ? "rgba(99,168,124,.4)" : "rgba(196,85,59,.4)";
   ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(0,yLast); ctx.lineTo(plotW,yLast); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = lastC >= prevC ? chartUp() : chartDown();
+  ctx.fillStyle = lastC >= prevC ? chartCandleUp() : chartDown();
   ctx.fillRect(plotW+1, yLast-9, axisW-2, 18);
   ctx.fillStyle = "#FFFFFF"; ctx.font = "700 10px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
   ctx.fillText(fmtAxis(lastC), plotW+6, yLast+3.5);
@@ -312,11 +313,11 @@ function drawChart(){
     ctx.strokeStyle = "rgba(154,154,160,.45)"; ctx.setLineDash([4,4]);
     ctx.beginPath(); ctx.moveTo(hx,0); ctx.lineTo(hx,plotH); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0,hy); ctx.lineTo(plotW,hy); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = LT ? "#DDDAD1" : "#2B2B3D"; ctx.fillRect(plotW+1, hy-9, axisW-2, 18);
+    ctx.fillStyle = LT ? "#DDDAD1" : "#1B1E27"; ctx.fillRect(plotW+1, hy-9, axisW-2, 18);
     ctx.fillStyle = LT ? "#13131A" : "#fff"; ctx.fillText(fmtAxis(C[hi]), plotW+6, hy+3.5);
     var tl = fmtTime(data[hi].time); ctx.font = "700 10px 'IBM Plex Mono', monospace";
     var tw = ctx.measureText(tl).width + 12;
-    ctx.fillStyle = LT ? "#DDDAD1" : "#2B2B3D"; ctx.fillRect(Math.max(0, Math.min(plotW-tw, hx-tw/2)), plotH+2, tw, 17);
+    ctx.fillStyle = LT ? "#DDDAD1" : "#1B1E27"; ctx.fillRect(Math.max(0, Math.min(plotW-tw, hx-tw/2)), plotH+2, tw, 17);
     ctx.fillStyle = LT ? "#13131A" : "#fff"; ctx.textAlign = "center"; ctx.fillText(tl, Math.max(tw/2, Math.min(plotW-tw/2, hx)), plotH+14); ctx.textAlign = "left";
   }
   updLegend(t, O[hi], Hh[hi], L[hi], C[hi], V[hi]);

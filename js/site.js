@@ -11,7 +11,7 @@
 function fakeAddr(seed){ var r = rng(seed*7+3), hex = "0123456789abcdef", s = "0x"; for(var i=0;i<40;i++) s += hex[Math.floor(r()*16)]; return s; }
 function openToken(id){ location.href = "token.html?id=" + id; }
 
-var WM_GLYPH = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2" transform="rotate(45 12 12)" fill="none" stroke="#3B6DFF" stroke-width="1.6"/><rect x="8" y="8" width="8" height="8" rx="1" transform="rotate(45 12 12)" fill="#F2EEE3"/></svg>';
+var WM_GLYPH = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2" transform="rotate(45 12 12)" fill="none" stroke="#B9BDC7" stroke-width="1.6"/><rect x="8" y="8" width="8" height="8" rx="1" transform="rotate(45 12 12)" fill="#C8A96E"/></svg>';
 var BELL_ICON = '<svg viewBox="0 0 24 24"><path d="M18 9.5a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15.5 18 9.5"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>';
 var SEARCH_ICON = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>';
 

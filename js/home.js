@@ -65,8 +65,8 @@ function drawHeroChart(){
   function Y(v){ return T + (H - T - B) * (1 - (v - min)/(max - min)); }
 
   /* hairline grid + axis labels */
-  ctx.strokeStyle = "rgba(242,238,227,.08)"; ctx.lineWidth = 1;
-  ctx.fillStyle = "#8A867B"; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
+  ctx.strokeStyle = "rgba(244,239,230,.08)"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#8E939E"; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
   for(var g=0; g<=4; g++){
     var val = min + (max - min) * g/4, y = Math.round(Y(val)) + .5;
     ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R + 8, y); ctx.stroke();
@@ -80,28 +80,28 @@ function drawHeroChart(){
     ctx.fillText(labels[k], lx, H - 8);
   }
 
-  /* subtle cobalt fill */
+  /* subtle electric-blue fill */
   ctx.beginPath();
   pts.forEach(function(v,i){ var x = X(i), y = Y(v); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
   var lastX = X(pts.length-1), lastY = Y(pts[pts.length-1]);
   ctx.lineTo(lastX, H - B); ctx.lineTo(X(0), H - B); ctx.closePath();
   var grad = ctx.createLinearGradient(0, T, 0, H - B);
-  grad.addColorStop(0, "rgba(59,109,255,.20)"); grad.addColorStop(1, "rgba(59,109,255,.015)");
+  grad.addColorStop(0, "rgba(46,107,255,.16)"); grad.addColorStop(1, "rgba(46,107,255,.012)");
   ctx.fillStyle = grad; ctx.fill();
 
   /* line */
   ctx.beginPath();
   pts.forEach(function(v,i){ var x = X(i), y = Y(v); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
-  ctx.strokeStyle = "#3B6DFF"; ctx.lineWidth = 1.8; ctx.lineJoin = "round"; ctx.stroke();
+  ctx.strokeStyle = "#2E6BFF"; ctx.lineWidth = 1.8; ctx.lineJoin = "round"; ctx.stroke();
 
   /* last point + price tag */
-  ctx.beginPath(); ctx.arc(lastX, lastY, 3.4, 0, Math.PI*2); ctx.fillStyle = "#F2EEE3"; ctx.fill();
-  ctx.beginPath(); ctx.arc(lastX, lastY, 7, 0, Math.PI*2); ctx.strokeStyle = "rgba(59,109,255,.6)"; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(lastX, lastY, 3.4, 0, Math.PI*2); ctx.fillStyle = "#F4EFE6"; ctx.fill();
+  ctx.beginPath(); ctx.arc(lastX, lastY, 7, 0, Math.PI*2); ctx.strokeStyle = "rgba(46,107,255,.6)"; ctx.lineWidth = 1; ctx.stroke();
   var tag = fmtSmall(conv(priceOf(t))) + " " + state.currency;
   ctx.font = "500 10px 'IBM Plex Mono', monospace";
   var tw = ctx.measureText(tag).width + 14;
   var tx = Math.min(lastX - tw - 10, W - R - tw), ty = Math.max(4, lastY - 24);
-  ctx.fillStyle = "#3B6DFF";
+  ctx.fillStyle = "#2E6BFF";
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(tx, ty, tw, 18, 4); else ctx.rect(tx, ty, tw, 18);
   ctx.fill();

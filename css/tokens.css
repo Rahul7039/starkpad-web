@@ -1,41 +1,49 @@
 /* ============================================================
-   STARKPAD — design tokens (single source of truth)
-   Identity: deep graphite · warm ivory · muted silver · electric cobalt
-   Type: Cormorant Garamond (display) · Manrope (UI) · IBM Plex Mono (numbers)
+   STARKPAD — design tokens (single source of truth) · V2
+   Identity: deep midnight graphite · warm off-white · metallic
+   silver · muted champagne (editorial) · electric blue (data/action)
+   Type: Cormorant Garamond (display) · Manrope (UI) · IBM Plex Mono (data)
    ============================================================ */
 @import url("../fonts/fonts.css");
 
 :root{
-  /* surfaces */
-  --bg:#0E0F11;
-  --bg-deep:#0A0B0D;
-  --panel:#131417;
-  --panel-2:#17181C;
-  --panel-3:#1C1D22;
-  --inset:#0B0C0E;
+  /* surfaces — midnight graphite */
+  --bg:#0A0B0E;
+  --bg-deep:#060708;
+  --panel:#101218;
+  --panel-2:#14161D;
+  --panel-3:#1B1E27;
+  --inset:#08090D;
 
   /* type colours */
-  --ink:#F2EEE3;          /* warm ivory — primary text */
-  --ink-2:#CFC9B8;        /* secondary */
-  --grey:#B9B4A4;         /* tertiary (legacy alias used by app JS) */
-  --dim:#8A867B;          /* muted labels */
-  --silver:#9BA1A8;       /* muted metallic silver */
+  --ink:#F4EFE6;          /* warm off-white — primary text */
+  --ink-2:#CDC8B9;        /* warm secondary */
+  --grey:#B9BDC7;         /* metallic silver tertiary (legacy alias used by app JS) */
+  --dim:#8E939E;          /* muted silver-grey labels */
+  --silver:#B9BDC7;       /* soft metallic silver */
 
-  /* lines */
-  --line:rgba(242,238,227,.09);
-  --line-2:rgba(242,238,227,.17);
-  --line-3:rgba(242,238,227,.28);
+  /* lines — silver hairlines */
+  --line:rgba(244,239,230,.08);
+  --line-2:rgba(244,239,230,.16);
+  --line-3:rgba(244,239,230,.27);
 
-  /* the one accent — electric cobalt */
-  --accent:#3B6DFF;
-  --accent-deep:#2E5BFF;
-  --accent-soft:rgba(59,109,255,.13);
-  --accent-line:rgba(59,109,255,.45);
+  /* electric blue — interactive + data energy, used sparingly */
+  --accent:#2E6BFF;
+  --accent-deep:#1F56DB;
+  --accent-soft:rgba(46,107,255,.12);
+  --accent-line:rgba(46,107,255,.42);
   --accent-ink:#FFFFFF;
 
+  /* muted champagne — editorial / premium markers only, matte, never a gradient */
+  --champ:#C8A96E;
+  --champ-deep:#A98F57;
+  --champ-soft:rgba(200,169,110,.10);
+  --champ-line:rgba(200,169,110,.38);
+  --champ-ink:#161410;
+
   /* data colours (functional only, kept muted) */
-  --up:#3B6DFF;           /* gains read cobalt in this identity */
-  --red:#C4553B;          /* losses / sell — burnt sienna, never neon */
+  --up:#63A87C;           /* muted sage — gains */
+  --red:#C4553B;          /* burnt sienna — losses / sell, never neon */
   --red-soft:rgba(196,85,59,.14);
 
   /* type */
@@ -43,16 +51,21 @@
   --sans:'Manrope',-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
 
-  /* shape & depth */
-  --r:10px;
-  --r-sm:8px;
-  --r-lg:14px;
-  --shadow:0 24px 60px rgba(0,0,0,.5);
-  --shadow-sm:0 8px 28px rgba(0,0,0,.42);
+  /* shape & depth — minimal, architectural radius */
+  --r:6px;
+  --r-sm:4px;
+  --r-lg:10px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --shadow-sm:0 8px 28px rgba(0,0,0,.45);
+
+  /* motion — restrained */
+  --ease:cubic-bezier(.22,.61,.21,1);
+  --t-fast:180ms;
+  --t-med:300ms;
 
   /* layout */
   --maxw:1360px;
-  --head-h:64px;
+  --head-h:66px;
 }
 
 *{box-sizing:border-box}
@@ -67,7 +80,7 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-::selection{background:var(--accent);color:#fff}
+::selection{background:var(--champ);color:var(--champ-ink)}
 a{color:inherit;text-decoration:none}
 button{font-family:var(--sans);cursor:pointer}
 input,select,textarea{font-family:var(--sans)}
@@ -78,3 +91,13 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 
 /* numeric figures everywhere data appears */
 b,strong{font-weight:700}
+
+/* page-load reveal — subtle, restrained, disabled for reduced motion */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rise{animation:riseIn .55s var(--ease) both}
+.rise-1{animation-delay:.06s}.rise-2{animation-delay:.12s}.rise-3{animation-delay:.18s}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+}

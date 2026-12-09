@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STARKPAD — Leaderboard</title>
 <meta name="description" content="STARKPAD leaderboard — top creators by volume, all-time. Starknet Sepolia demo.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233B6DFF'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23F2EEE3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6BFF'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23F4EFE6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
@@ -13,12 +13,14 @@
 <body data-page="leaderboard">
 <div id="siteHead"></div>
 <main>
-  <div class="pagehead"><h1>Leaderboard</h1><p class="sub">Top creators by volume &mdash; all-time <span class="demotag" style="margin-left:6px">DEMO DATA</span></p></div>
+  <div class="pagehead"><p class="pg-eyebrow">The Index &middot; Creators</p><h1>Creators, <em>ranked</em>.</h1><p class="sub">Top creators by volume &mdash; all-time <span class="demotag" style="margin-left:6px">DEMO DATA</span></p></div>
   <div class="gen-wrap">
+    <div class="lb-scroll rise">
     <table class="lb">
       <thead><tr><th>Creator</th><th>Launches</th><th>Graduated</th><th>Volume</th><th>Fees earned</th></tr></thead>
       <tbody id="lbBody"></tbody>
     </table>
+    </div>
   </div>
 </main>
 <div id="siteFoot"></div>

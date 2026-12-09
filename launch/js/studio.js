@@ -260,7 +260,7 @@ function previewHTML(large){
     '<div class="pv-trade"><div class="pv-tabs"><span class="on">Buy</span><span>Sell</span></div>' +
       '<div class="pv-amount"><span>0.00</span><span>STRK</span></div>' +
       '<button class="pv-buybtn" disabled>Buy $'+esc(tick)+' — preview only</button></div>' +
-    '<div class="pv-bar"><i style="width:79.31%;background:#3B6DFF"></i><i style="width:20.69%;background:#8E939B"></i></div>' +
+    '<div class="pv-bar"><i style="width:79.31%;background:#2E6BFF"></i><i style="width:20.69%;background:#B9BDC7"></i></div>' +
     '<div class="pv-nomics">' +
       '<div class="kv"><span>Supply</span><b>1,000,000,000</b></div>' +
       '<div class="kv"><span>Curve / Reserve / Creator</span><b>79.31 / 20.69 / 0</b></div>' +
@@ -394,16 +394,16 @@ function drawCurve(){
   out += '<text x="'+(L+iw/2)+'" y="'+(H-1)+'" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#9BA1A8" font-family="Manrope" font-weight="700">STRK RAISED</text>';
   var d = "";
   for(var i=0;i<=60;i++){ var x = X * i/60; d += (i===0 ? "M" : "L") + px(x).toFixed(1) + "," + py(price(x)).toFixed(1) + " "; }
-  out += '<path d="'+d+'L'+px(X)+','+(T+ih)+' L'+L+','+(T+ih)+' Z" fill="rgba(59,109,255,.10)"/>';
-  out += '<path d="'+d+'" fill="none" stroke="#3B6DFF" stroke-width="2"/>';
+  out += '<path d="'+d+'L'+px(X)+','+(T+ih)+' L'+L+','+(T+ih)+' Z" fill="rgba(46,107,255,.10)"/>';
+  out += '<path d="'+d+'" fill="none" stroke="#2E6BFF" stroke-width="2"/>';
   /* graduation threshold */
-  out += '<line x1="'+px(X)+'" y1="'+T+'" x2="'+px(X)+'" y2="'+(T+ih)+'" stroke="rgba(242,238,227,.35)" stroke-dasharray="3 4"/>';
-  out += '<text x="'+(px(X)-6)+'" y="'+(T-8)+'" text-anchor="end" font-size="9.5" fill="#F2EEE3" font-family="IBM Plex Mono">GRADUATION · 5 STRK</text>';
+  out += '<line x1="'+px(X)+'" y1="'+T+'" x2="'+px(X)+'" y2="'+(T+ih)+'" stroke="rgba(200,169,110,.55)" stroke-dasharray="3 4"/>';
+  out += '<text x="'+(px(X)-6)+'" y="'+(T-8)+'" text-anchor="end" font-size="9.5" fill="#C8A96E" font-family="IBM Plex Mono">GRADUATION · 5 STRK</text>';
   /* creator first-buy marker */
   var buy = parseFloat(S.data.firstBuy) || 0;
   var bx = Math.min(buy, X), bp = price(bx);
   out += '<line x1="'+px(bx)+'" y1="'+py(bp)+'" x2="'+px(bx)+'" y2="'+(T+ih)+'" stroke="rgba(242,238,227,.25)" stroke-dasharray="2 3"/>';
-  out += '<circle cx="'+px(bx)+'" cy="'+py(bp)+'" r="9" fill="none" stroke="#3B6DFF" stroke-width="1.4"/>';
+  out += '<circle cx="'+px(bx)+'" cy="'+py(bp)+'" r="9" fill="none" stroke="#2E6BFF" stroke-width="1.4"/>';
   out += '<circle cx="'+px(bx)+'" cy="'+py(bp)+'" r="4" fill="#F2EEE3"/>';
   out += '<text x="'+Math.min(px(bx)+14, W-150)+'" y="'+Math.max(py(bp)-12, 14)+'" font-size="10" fill="#F2EEE3" font-family="IBM Plex Mono">YOUR FIRST BUY · '+fmtSTRK(buy)+' STRK</text>';
   svg.innerHTML = out;
@@ -507,7 +507,7 @@ function finishSim(){
   var st = $("#simStage"), d = S.data;
   st.innerHTML =
     '<div class="sim-k">SIMULATION COMPLETE</div>' +
-    '<div class="sim-h">'+esc(d.name.trim() || "Your token")+' is <em style="color:#3B6DFF">deploy-ready.</em></div>' +
+    '<div class="sim-h">'+esc(d.name.trim() || "Your token")+' is <em style="color:#2E6BFF">deploy-ready.</em></div>' +
     '<p class="sim-p">The full sequence ran end to end — review, wallet confirmation and broadcast — as a simulation. <b style="color:#F2EEE3">Nothing was signed and nothing was deployed.</b> Real deployment arrives with the Sepolia contract phase, where this same screen ends in one real signature.</p>' +
     '<div class="sim-final-badge"><span>SIMULATED — NO TRANSACTION EXISTS</span></div>' +
     '<div class="sim-actions"><button class="btn-ghost-d" id="simStudio">Back to studio</button>' +
