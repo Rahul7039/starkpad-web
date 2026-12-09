@@ -1,0 +1,99 @@
+/* ============================================================
+   STARKPAD — home: live-market hero, trending index, tape,
+   graduation showcase, the split. Ruled, editorial composition.
+   ============================================================ */
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:0;border-bottom:1px solid var(--line-2);margin:0 -28px;padding:0 28px}
+.hero-main{padding:34px 34px 0 0;border-right:1px solid var(--line)}
+.hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hh-left{display:flex;align-items:center;gap:15px}
+.hh-left .artwrap{border-radius:10px}
+.hh-name{font-family:var(--disp);font-size:30px;font-weight:600;line-height:1.05}
+.hh-tick{font-size:10.5px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.hh-right{text-align:right}
+.hh-price{font-size:27px;font-weight:500;line-height:1.1}
+.hh-cur{font-size:12px;color:var(--dim)}
+.hh-chg{font-size:14px;margin-top:3px}
+.hh-chg-l{color:var(--dim);font-size:10px;letter-spacing:.12em}
+.hero-chartwrap{position:relative;margin-top:22px}
+#heroChart{display:block;width:100%}
+.tf-chips{position:absolute;top:2px;left:2px;display:flex;gap:2px;background:rgba(14,15,17,.82);border:1px solid var(--line);border-radius:8px;padding:2px}
+.tf-chips button{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--dim);background:transparent;border:none;border-radius:6px;padding:5px 10px}
+.tf-chips button:hover{color:var(--ink)}
+.tf-chips button.active{background:var(--accent);color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:8px}
+.hstat{padding:15px 18px 17px 0;border-right:1px solid var(--line)}
+.hstat:last-child{border-right:none}
+.hstat .micro{display:block;margin-bottom:5px}
+.hstat b{font-size:16.5px;font-weight:500}
+
+/* ---------- hero rail ---------- */
+.hero-rail{padding:34px 0 30px 30px;display:flex;flex-direction:column}
+.rail-label{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pad-stat{padding:15px 0 13px;border-bottom:1px solid var(--line)}
+.pad-num{font-family:var(--disp);font-size:36px;font-weight:600;line-height:1.02}
+.pad-cap{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.launch-block{margin-top:auto;padding-top:26px}
+.launch-block{background:var(--accent);border-radius:var(--r);padding:22px;margin-top:26px;color:#fff}
+.launch-block h3{font-family:var(--disp);font-size:25px;font-weight:600;line-height:1.1}
+.launch-block p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);margin:9px 0 16px}
+.launch-block .btn-mint{background:#fff;color:var(--accent-deep);border-color:#fff;font-size:13.5px;padding:10px 16px}
+.launch-block .btn-mint:hover{background:var(--ink)}
+
+/* ---------- sections ---------- */
+.section{padding:46px 0 6px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.sec-h{font-family:var(--disp);font-size:33px;font-weight:600;line-height:1.08;margin-top:8px}
+.sec-h em{font-style:italic;font-weight:500;color:var(--accent)}
+.sec-h.sm{font-size:26px}
+.sec-link{font-size:13px;font-weight:600;color:var(--dim);white-space:nowrap}
+.sec-link:hover{color:var(--ink)}
+.table-scroll{overflow-x:auto;border-top:1px solid var(--line-2)}
+#trendTable{min-width:880px}
+
+/* ---------- duo: tape + graduation ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:52px 0 6px}
+.tape{border-top:1px solid var(--line-2)}
+.tape-row{display:flex;align-items:center;gap:11px;padding:10.5px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.tape-row:hover{background:var(--panel-2)}
+.tape-side{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;width:34px;flex:none}
+.tape-row .artwrap{border-radius:5px}
+.tape-tick{font-weight:700}
+.tape-amt{margin-left:auto;color:var(--ink-2);font-size:12.5px}
+.tape-age{color:var(--dim);font-size:11px;width:52px;text-align:right;flex:none}
+.grad-row{display:flex;align-items:center;gap:18px;padding:17px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.grad-row:first-child{border-top:1px solid var(--line-2)}
+.grad-row:hover{background:var(--panel-2)}
+.grad-pct{font-family:var(--disp);font-size:39px;font-weight:600;line-height:1;min-width:118px}
+.grad-pct em{font-style:italic;font-size:22px;color:var(--accent)}
+.grad-main{flex:1;min-width:0}
+.grad-name{font-weight:700;font-size:15px;margin-bottom:8px}
+.grad-tick{color:var(--dim);font-size:11px;font-weight:400}
+.grad-sub{font-size:11px;color:var(--dim);margin-top:7px}
+.grad-arr{color:var(--dim);font-size:17px}
+.grad-note{margin-top:14px}
+
+/* ---------- the split ---------- */
+.split{display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:44px;padding:58px 0 10px;border-top:1px solid var(--line-2);margin-top:52px}
+.split-big{font-family:var(--disp);font-size:118px;font-weight:600;line-height:.95;margin-top:14px}
+.split-big em{font-style:italic;color:var(--accent)}
+.split-sub{font-size:14px;color:var(--dim);line-height:1.65;max-width:300px;margin-top:14px}
+.split-group{margin-bottom:26px}
+.split-group .micro{display:block;margin-bottom:6px}
+.split-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.split-row:first-of-type{border-top:1px solid var(--line-2)}
+.split-row b{font-size:16px;font-weight:500}
+.split-right .micro{display:block;margin-bottom:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;margin:0 -16px;padding:0 16px}
+  .hero-main{border-right:none;padding-right:0}
+  .hero-rail{padding:28px 0 30px;border-top:1px solid var(--line);margin-top:26px}
+  .duo{grid-template-columns:1fr;gap:36px}
+  .split{grid-template-columns:1fr;gap:30px}
+  .split-big{font-size:84px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hstat:nth-child(2){border-right:none}
+}

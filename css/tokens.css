@@ -1,0 +1,80 @@
+/* ============================================================
+   STARKPAD — design tokens (single source of truth)
+   Identity: deep graphite · warm ivory · muted silver · electric cobalt
+   Type: Cormorant Garamond (display) · Manrope (UI) · IBM Plex Mono (numbers)
+   ============================================================ */
+@import url("../fonts/fonts.css");
+
+:root{
+  /* surfaces */
+  --bg:#0E0F11;
+  --bg-deep:#0A0B0D;
+  --panel:#131417;
+  --panel-2:#17181C;
+  --panel-3:#1C1D22;
+  --inset:#0B0C0E;
+
+  /* type colours */
+  --ink:#F2EEE3;          /* warm ivory — primary text */
+  --ink-2:#CFC9B8;        /* secondary */
+  --grey:#B9B4A4;         /* tertiary (legacy alias used by app JS) */
+  --dim:#8A867B;          /* muted labels */
+  --silver:#9BA1A8;       /* muted metallic silver */
+
+  /* lines */
+  --line:rgba(242,238,227,.09);
+  --line-2:rgba(242,238,227,.17);
+  --line-3:rgba(242,238,227,.28);
+
+  /* the one accent — electric cobalt */
+  --accent:#3B6DFF;
+  --accent-deep:#2E5BFF;
+  --accent-soft:rgba(59,109,255,.13);
+  --accent-line:rgba(59,109,255,.45);
+  --accent-ink:#FFFFFF;
+
+  /* data colours (functional only, kept muted) */
+  --up:#3B6DFF;           /* gains read cobalt in this identity */
+  --red:#C4553B;          /* losses / sell — burnt sienna, never neon */
+  --red-soft:rgba(196,85,59,.14);
+
+  /* type */
+  --disp:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+
+  /* shape & depth */
+  --r:10px;
+  --r-sm:8px;
+  --r-lg:14px;
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+  --shadow-sm:0 8px 28px rgba(0,0,0,.42);
+
+  /* layout */
+  --maxw:1360px;
+  --head-h:64px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans);cursor:pointer}
+input,select,textarea{font-family:var(--sans)}
+img{display:block}
+h1,h2,h3,h4{margin:0;font-weight:600}
+.mono{font-family:var(--mono)}
+.hidden{display:none !important}
+
+/* numeric figures everywhere data appears */
+b,strong{font-weight:700}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARKPAD — Discover</title>
+<meta name="description" content="STARKPAD Discover — the trenches: new launches, tokens near their graduation target, and graduated tokens trading in Ekubo pools. Starknet Sepolia demo feed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233B6DFF'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23F2EEE3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body data-page="discover">
+<div id="siteHead"></div>
+<main class="wrap">
+  <div class="pagehead">
+    <h1 id="boardTitle">The trenches</h1>
+    <p class="sub" id="boardSub">Starknet Sepolia register &middot; Demo feed &middot; Total fee 1% &middot; Graduation to Ekubo</p>
+  </div>
+  <div class="toolbar">
+    <div class="tabs" id="boardTabs">
+      <button data-tab="trending" class="active">Trending</button>
+      <button data-tab="new">New</button>
+      <button data-tab="gainers">Gainers</button>
+      <button data-tab="losers">Losers</button>
+      <button data-tab="saved">Saved</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="searchInput" type="text" placeholder="Search ticker or name">
+    </div>
+    <div class="filters-wrap">
+      <button class="btn-dark" id="filtersBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>Filters</button>
+      <div class="filters-panel hidden" id="filtersPanel">
+        <h4>Sort by</h4>
+        <div class="fseg" data-fgroup="sort">
+          <button data-fval="mcap" class="active">Market cap</button>
+          <button data-fval="volume">Volume</button>
+          <button data-fval="curve">Curve %</button>
+        </div>
+        <h4>Minimum volume</h4>
+        <div class="fseg" data-fgroup="minvol">
+          <button data-fval="0" class="active">Any</button>
+          <button data-fval="5000">5K</button>
+          <button data-fval="25000">25K</button>
+          <button data-fval="100000">100K</button>
+        </div>
+        <h4>Minimum holders</h4>
+        <div class="fseg" data-fgroup="minhold">
+          <button data-fval="0" class="active">Any</button>
+          <button data-fval="50">50</button>
+          <button data-fval="250">250</button>
+          <button data-fval="1000">1K</button>
+        </div>
+        <h4>Maximum top-10 ownership</h4>
+        <div class="fseg" data-fgroup="maxtop">
+          <button data-fval="100" class="active">Any</button>
+          <button data-fval="45">45%</button>
+          <button data-fval="35">35%</button>
+          <button data-fval="25">25%</button>
+        </div>
+        <button class="reset-f" id="resetFilters">Reset all filters</button>
+      </div>
+    </div>
+  </div>
+  <div class="board" id="board">
+    <div class="col" id="col-new">
+      <div class="colhead">
+        <svg class="cic" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.5 5.5l2 2m9 9 2 2m0-13-2 2m-9 9-2 2"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span class="clabel">New</span><span class="ccount" id="count-new"></span>
+        <span class="stripes new"></span>
+      </div>
+      <div class="colbody" id="body-new"></div>
+    </div>
+    <div class="col" id="col-final">
+      <div class="colhead">
+        <svg class="cic" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.6-1.2-3.8C17 7 16.5 8 15.5 8 14 8 13.5 5 12 3z"/></svg>
+        <span class="clabel">Near target</span><span class="ccount" id="count-final"></span>
+        <span class="stripes final"></span>
+      </div>
+      <div class="colbody" id="body-final"></div>
+    </div>
+    <div class="col grad-col" id="col-grad">
+      <div class="colhead">
+        <svg class="cic" viewBox="0 0 24 24" fill="none" stroke="var(--silver)" stroke-width="1.8"><path d="M4 20V10m0 10h16M8 16v-5m4 5V6m4 10v-8"/></svg>
+        <span class="clabel">In the pool</span><span class="ccount" id="count-grad"></span>
+        <span class="stripes grad"></span>
+      </div>
+      <div class="colbody" id="body-grad"></div>
+    </div>
+  </div>
+</main>
+<div id="siteFoot"></div>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARKPAD — Profile</title>
+<meta name="description" content="STARKPAD profile — your identity on the pad is your wallet. Starknet Sepolia demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233B6DFF'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23F2EEE3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="profile">
+<div id="siteHead"></div>
+<main>
+  <div class="pagehead"><h1>Profile</h1><p class="sub">Your identity on the pad is your wallet</p></div>
+  <div class="gen-wrap">
+    <div class="big-empty">
+      <div class="be-t">No wallet connected</div>
+      <p class="be-s">Connect an Argent or Braavos wallet and this page becomes your public sheet: launches, curve positions, fees earned and graduations &mdash; read from chain, not typed in. Wallet connect activates with the Sepolia contract deploy; this preview never asks for a signature.</p>
+      <button class="btn-mint" onclick="openWallet()">Connect Wallet</button>
+    </div>
+    <div class="terms-box">
+      <div class="tm-row"><span>Handle</span><b>&mdash; (set by wallet at deploy)</b></div>
+      <div class="tm-row"><span>Launches</span><b>&mdash;</b></div>
+      <div class="tm-row"><span>Graduated</span><b>&mdash;</b></div>
+      <div class="tm-row"><span>Creator fees earned</span><b>&mdash;</b></div>
+    </div>
+  </div>
+</main>
+<div id="siteFoot"></div>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

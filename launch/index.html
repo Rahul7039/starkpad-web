@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARKPAD — Launch Studio</title>
+<meta name="description" content="STARKPAD Launch Studio (codename) — an elite token creation workspace for Starknet. Sepolia demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='5' fill='%233B6DFF'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23F2EEE3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+
+<!-- ================= STUDIO HOME (ivory composition) ================= -->
+<div id="view-home">
+  <header class="topbar light">
+    <div class="tb-in">
+      <div class="wordmark">STARKPAD<span class="wm-dot"></span><span class="wm-sub">LAUNCH STUDIO</span></div>
+      <div class="tb-right">
+        <span class="net-pill"><span class="net-dot"></span>Starknet Sepolia · Demo</span>
+        <a class="tb-link" href="../index.html">Starkpad home &#8599;</a>
+        <a class="tb-link" href="../discover.html">Discover &#8599;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="micro-label">STARKPAD <span class="ml-sep">/</span> LAUNCH STUDIO</div>
+        <h1 class="hero-h">Your token.<br>Your <em>vision.</em><br>Your launch.</h1>
+        <p class="hero-sub">Everything you need to create and launch a token on Starknet — a fixed supply, a public bonding curve, and liquidity that locks itself at graduation. Composed here, signed once, live in one transaction.</p>
+        <div class="hero-actions">
+          <button class="btn-cobalt btn-xl" id="btnStart">Start creating <span class="arr">&#8594;</span></button>
+          <button class="btn-ghost-l" id="btnResume" hidden>Resume latest draft</button>
+        </div>
+        <div class="hero-note">No launch fee · Gas only · Creator allocation is zero — by protocol, not by promise</div>
+      </div>
+      <div class="hero-comp" aria-hidden="true">
+        <div class="hc-dark">
+          <div class="hc-row">
+            <img class="hc-art" src="assets/tok-orbit.jpg" alt="">
+            <div>
+              <div class="hc-name">Orbit</div>
+              <div class="hc-tick">$ORBIT · GRADUATED</div>
+            </div>
+            <div class="hc-badge">EKUBO</div>
+          </div>
+          <div class="hc-chart">
+            <svg viewBox="0 0 300 92" preserveAspectRatio="none">
+              <path d="M0,84 C40,80 70,74 105,62 C140,50 165,44 200,30 C235,16 265,10 300,4 L300,92 L0,92 Z" fill="rgba(59,109,255,.14)"/>
+              <path d="M0,84 C40,80 70,74 105,62 C140,50 165,44 200,30 C235,16 265,10 300,4" fill="none" stroke="#3B6DFF" stroke-width="1.6"/>
+              <circle cx="262" cy="11" r="3.2" fill="#F2EEE3"/><circle cx="262" cy="11" r="6.5" fill="none" stroke="#3B6DFF" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="hc-stats">
+            <div><span>Curve</span><b>100%</b></div>
+            <div><span>Raised</span><b>5.00 STRK</b></div>
+            <div><span>LP</span><b>Locked &#8734;</b></div>
+          </div>
+        </div>
+        <div class="hc-ivory">
+          <div class="hc-iv-k">THE SPLIT</div>
+          <div class="hc-iv-nums"><span>79.31</span><i>/</i><span class="dim">20.69</span></div>
+          <div class="hc-iv-cap">curve &middot; graduation reserve &middot; creator 0</div>
+        </div>
+        <div class="hc-cobalt"></div>
+      </div>
+    </section>
+
+    <!-- PROTOCOL STRIP -->
+    <section class="strip">
+      <div class="strip-cell"><span class="strip-k">LAUNCHES ON THE PAD</span><span class="strip-v">14</span><span class="strip-s">demo market</span></div>
+      <div class="strip-cell"><span class="strip-k">GRADUATED TO EKUBO</span><span class="strip-v">4</span><span class="strip-s">LP locked forever</span></div>
+      <div class="strip-cell"><span class="strip-k">CURVE VOLUME</span><span class="strip-v">1,412,117 <small>STRK</small></span><span class="strip-s">all-time, demo data</span></div>
+      <div class="strip-cell"><span class="strip-k">FEES TO CREATORS</span><span class="strip-v">8,473 <small>STRK</small></span><span class="strip-s">0.6% of every curve trade</span></div>
+    </section>
+
+    <!-- CREATOR STATISTICS (sample) -->
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="micro-label sm">CREATOR STATISTICS</div>
+          <h2 class="sec-h">Your studio, <em>measured.</em></h2>
+        </div>
+        <span class="sample-tag">SAMPLE CREATOR — DEMO DATA</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-cards">
+          <div class="stat-card"><span class="sc-k">LAUNCHES</span><span class="sc-v">3</span><span class="sc-s">1 graduated · 2 on curve</span></div>
+          <div class="stat-card"><span class="sc-k">FEES EARNED</span><span class="sc-v">128.40 <small>STRK</small></span><span class="sc-s">+18.2% vs prior 6 weeks</span></div>
+          <div class="stat-card"><span class="sc-k">CURVE VOLUME</span><span class="sc-v">96,204 <small>STRK</small></span><span class="sc-s">across your tokens</span></div>
+          <div class="stat-card"><span class="sc-k">HOLDERS</span><span class="sc-v">2,745</span><span class="sc-s">unique wallets, demo</span></div>
+          <div class="stat-chart">
+            <div class="sc-chart-head"><span>FEES EARNED — LAST 6 WEEKS</span><span class="mono">STRK / WEEK</span></div>
+            <svg class="bars" viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="#43464F">
+                <rect x="8"   y="58" width="34" height="38" rx="2"/>
+                <rect x="60"  y="50" width="34" height="46" rx="2"/>
+                <rect x="112" y="54" width="34" height="42" rx="2"/>
+                <rect x="164" y="38" width="34" height="58" rx="2"/>
+                <rect x="216" y="30" width="34" height="66" rx="2"/>
+              </g>
+              <rect x="268" y="16" width="34" height="80" rx="2" fill="#2E5BFF"/>
+              <text x="285" y="10" text-anchor="middle" font-size="9" fill="#2E5BFF" font-family="IBM Plex Mono">41.8</text>
+            </svg>
+          </div>
+        </div>
+        <aside class="stat-side">
+          <div class="ss-k">TOP LAUNCH</div>
+          <div class="ss-row">
+            <img src="assets/tok-orbit.jpg" alt="" class="ss-art">
+            <div><div class="ss-name">Orbit</div><div class="ss-sub">$ORBIT · graduated in 26 days</div></div>
+          </div>
+          <p class="ss-p">Orbit filled its curve and moved to Ekubo with liquidity locked. Its creator has earned <b>71.05 STRK</b> in curve fees so far — paid per trade, never from an allocation.</p>
+          <div class="ss-rule"></div>
+          <div class="ss-k">WHY IT COMPOUNDS</div>
+          <p class="ss-p">The 0.6% creator share is priced into every trade on the curve. There is nothing to claim early and nothing to dump — earnings arrive only while the market trades.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CREATE / DRAFTS / ACTIVITY -->
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="micro-label sm">THE STUDIO FLOOR</div>
+          <h2 class="sec-h">Begin, or <em>continue.</em></h2>
+        </div>
+      </div>
+      <div class="floor-grid">
+        <div class="floor-main">
+          <button class="new-tile" id="tileNew">
+            <span class="nt-plus">+</span>
+            <span class="nt-t">New token</span>
+            <span class="nt-s">Open the workspace — identity, tokenomics, configuration, deploy.</span>
+            <span class="nt-arr">&#8594;</span>
+          </button>
+          <div class="drafts-head"><span>SAVED DRAFTS</span><span class="mono dim" id="draftCount"></span></div>
+          <div id="draftList"></div>
+        </div>
+        <aside class="activity">
+          <div class="act-head"><span>RECENT ACTIVITY</span><span class="sample-tag">DEMO FEED</span></div>
+          <div id="activityFeed"></div>
+          <p class="act-note">Live trades from the Sepolia demo market. Your launches and fee events will appear here once the contracts connect.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- PREVIOUS LAUNCHES (graphite band) -->
+  <section class="band-dark">
+    <div class="band-in">
+      <div class="sec-head light">
+        <div>
+          <div class="micro-label sm cobalt">PREVIOUS LAUNCHES</div>
+          <h2 class="sec-h ivory">Filed from <em>this studio.</em></h2>
+        </div>
+        <span class="sample-tag dark">SAMPLE LAUNCHES — DEMO DATA</span>
+      </div>
+      <div class="launch-rows" id="launchRows"></div>
+      <p class="band-note">Sample launches from the demo market, shown in the format your launches will take. Nothing here was deployed from this browser.</p>
+    </div>
+  </section>
+
+  <footer class="home-foot">
+    <span>STARKPAD — a codename. Launch Studio is a Sepolia preview; no wallet is connected and nothing here signs or deploys.</span>
+    <span class="mono">79.31 / 20.69 / 0</span>
+  </footer>
+</div>
+
+<!-- ================= CREATION WORKSPACE (graphite) ================= -->
+<div id="view-create" hidden>
+  <header class="topbar dark">
+    <div class="tb-in">
+      <div class="wordmark ivory">STARKPAD<span class="wm-dot"></span><span class="wm-sub">LAUNCH STUDIO</span></div>
+      <div class="tb-right">
+        <span class="draft-status mono" id="draftStatus">Draft — not saved yet</span>
+        <span class="net-pill dark"><span class="net-dot"></span>Starknet Sepolia · Demo</span>
+        <button class="tb-btn" id="btnExit">Save &amp; exit</button>
+      </div>
+    </div>
+  </header>
+  <div class="ws-head">
+    <button class="ws-back" id="btnBack">&#8592; Studio</button>
+    <div class="ws-title">New token <span class="ws-title-sep">/</span> <em id="wsTokenName">Untitled</em></div>
+    <button class="btn-preview-toggle" id="btnPreviewToggle">Preview</button>
+  </div>
+
+  <div class="ws-grid" id="wsGrid">
+    <!-- LEFT: timeline -->
+    <aside class="timeline">
+      <div class="tl-progress"><div class="tl-progress-fill" id="tlFill"></div></div>
+      <ol class="tl-list" id="tlList">
+        <li data-step="0"><span class="tl-num">01</span><span class="tl-body"><span class="tl-name">Identity</span><span class="tl-state">Current</span></span></li>
+        <li data-step="1"><span class="tl-num">02</span><span class="tl-body"><span class="tl-name">Tokenomics</span><span class="tl-state">Upcoming</span></span></li>
+        <li data-step="2"><span class="tl-num">03</span><span class="tl-body"><span class="tl-name">Configuration</span><span class="tl-state">Upcoming</span></span></li>
+        <li data-step="3"><span class="tl-num">04</span><span class="tl-body"><span class="tl-name">Preview</span><span class="tl-state">Upcoming</span></span></li>
+        <li data-step="4"><span class="tl-num">05</span><span class="tl-body"><span class="tl-name">Deploy</span><span class="tl-state">Upcoming</span></span></li>
+      </ol>
+      <div class="tl-foot">Five stages. One signature.<br>Nothing is final until Deploy.</div>
+    </aside>
+
+    <!-- CENTER -->
+    <main class="ws-center" id="wsCenter">
+
+      <!-- STEP 1 · IDENTITY -->
+      <section class="step" data-panel="0">
+        <div class="step-head">
+          <div class="micro-label sm cobalt">STAGE 01 — IDENTITY</div>
+          <h2 class="step-h">The token, <em>introduced.</em></h2>
+          <p class="step-sub">Name, symbol and artwork are written into public token metadata at deployment and cannot be changed afterwards. Choose as if it is permanent — it is.</p>
+        </div>
+
+        <div class="id-grid">
+          <div class="uploader" id="uploader" tabindex="0" role="button" aria-label="Upload token logo">
+            <div class="up-empty" id="upEmpty">
+              <div class="up-glyph">+</div>
+              <div class="up-t">Token artwork</div>
+              <div class="up-s">Drop an image, or click to browse.<br>PNG / JPG / GIF · square works best</div>
+            </div>
+            <img id="upImg" alt="" hidden>
+            <div class="up-bar" id="upBar" hidden><span id="upName">artwork</span><button type="button" id="upRemove">Remove</button></div>
+          </div>
+          <div class="id-fields">
+            <div class="field">
+              <label for="f-name">Token name</label>
+              <input id="f-name" type="text" maxlength="32" placeholder="e.g. Cairo Cat" autocomplete="off">
+              <div class="f-msg" data-msg="name"></div>
+            </div>
+            <div class="field">
+              <label for="f-symbol">Symbol</label>
+              <input id="f-symbol" type="text" maxlength="12" placeholder="e.g. CCAT" autocomplete="off" style="text-transform:uppercase">
+              <div class="f-msg" data-msg="symbol"></div>
+              <div class="f-hint">2–12 characters, starting with a letter. The first launch claims a symbol for good — established symbols (STRK, ETH, BTC, USDC, USDT) and live tickers are blocked.</div>
+            </div>
+            <div class="field">
+              <label for="f-imgurl">…or paste an image URL</label>
+              <input id="f-imgurl" type="text" placeholder="https://…" autocomplete="off">
+              <div class="f-msg" data-msg="imgurl"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-desc">Description <span class="f-count mono" id="descCount">0 / 280</span></label>
+          <textarea id="f-desc" maxlength="280" rows="3" placeholder="One or two lines. What is this token about?"></textarea>
+          <div class="f-msg" data-msg="desc"></div>
+        </div>
+
+        <div class="frow">
+          <div class="field"><label for="f-web">Website <span class="opt">optional</span></label><input id="f-web" type="text" placeholder="https://" autocomplete="off"><div class="f-msg" data-msg="web"></div></div>
+          <div class="field"><label for="f-x">X / Twitter <span class="opt">optional</span></label><input id="f-x" type="text" placeholder="https://x.com/…" autocomplete="off"><div class="f-msg" data-msg="x"></div></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="f-tg">Telegram <span class="opt">optional</span></label><input id="f-tg" type="text" placeholder="https://t.me/…" autocomplete="off"><div class="f-msg" data-msg="tg"></div></div>
+          <div class="field"><label for="f-dc">Discord <span class="opt">optional</span></label><input id="f-dc" type="text" placeholder="https://discord.gg/…" autocomplete="off"><div class="f-msg" data-msg="dc"></div></div>
+        </div>
+
+        <div class="ai-panel">
+          <div class="ai-l">
+            <div class="ai-k">BRANDING ASSISTANT</div>
+            <div class="ai-t">Names, tickers and artwork direction — <em>from a one-line idea.</em></div>
+            <p class="ai-p">The assistant arrives with the Sepolia launch. In this preview it does not generate anything — what you type above is entirely yours.</p>
+          </div>
+          <button class="btn-ghost-d" disabled>Coming with launch</button>
+        </div>
+
+        <div class="step-nav">
+          <span></span>
+          <button class="btn-cobalt" data-next>Continue to Tokenomics <span class="arr">&#8594;</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 2 · TOKENOMICS -->
+      <section class="step" data-panel="1" hidden>
+        <div class="step-head">
+          <div class="micro-label sm cobalt">STAGE 02 — TOKENOMICS</div>
+          <h2 class="step-h">Fixed by <em>protocol.</em></h2>
+          <p class="step-sub">Starkpad tokenomics are not a form. Every launch on the pad carries the same split, set in the contract — shown here in full, locked, so a creator can never quietly re-cut it.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>ALLOCATION OF SUPPLY</span><span class="lock-tag">&#128274; PROTOCOL FIXED</span></div>
+          <div class="donut-wrap">
+            <div class="donut-box">
+              <svg id="donut" viewBox="0 0 220 220" role="img" aria-label="Supply allocation donut">
+                <circle class="donut-track" cx="110" cy="110" r="84"/>
+                <circle class="donut-seg seg-reserve" id="segReserve" cx="110" cy="110" r="84"/>
+                <circle class="donut-seg seg-curve" id="segCurve" cx="110" cy="110" r="84"/>
+              </svg>
+              <div class="donut-center"><div class="dc-v">1,000,000,000</div><div class="dc-k">TOTAL SUPPLY · FIXED</div></div>
+              <div class="donut-callout co-curve">79.31%<span>on the curve</span></div>
+              <div class="donut-callout co-reserve">20.69%<span>graduation reserve</span></div>
+            </div>
+            <ul class="legend">
+              <li><span class="lg-dot cobalt-bg"></span><div><b>Bonding curve — 79.31%</b><span>793,100,000 tokens sold on the public curve, from the first second, at the curve price.</span></div></li>
+              <li><span class="lg-dot silver-bg"></span><div><b>Graduation reserve — 20.69%</b><span>206,900,000 tokens held back to seed the Ekubo pool when the curve fills.</span></div></li>
+              <li><span class="lg-dot zero-bg"></span><div><b>Creator allocation — 0%</b><span>Zero tokens. The creator earns only the fee share below, or buys on the curve like everyone else.</span></div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>THE BONDING CURVE</span><span class="panel-note">CONSTANT PRODUCT · PRICE RISES AS THE CURVE FILLS</span></div>
+          <div class="curve-box">
+            <svg id="curveSvg" viewBox="0 0 640 300" role="img" aria-label="Bonding curve chart"></svg>
+          </div>
+          <div class="curve-meta">
+            <div class="cm-cell"><span>GRADUATION THRESHOLD</span><b>5 STRK</b><small>testnet placeholder</small></div>
+            <div class="cm-cell grow">
+              <span>PROGRESS TO GRADUATION — FROM YOUR FIRST BUY</span>
+              <div class="prog"><div class="prog-fill" id="curveProgFill"></div><div class="prog-marker" id="curveProgMarker"></div></div>
+              <small id="curveProgText">0.00 STRK of 5 STRK · 0.0%</small>
+            </div>
+            <div class="cm-cell"><span>YOUR FIRST BUY</span>
+              <div class="fb-inline"><input id="f-buy2" type="text" inputmode="decimal" placeholder="0.00"><span class="unit">STRK</span></div>
+              <small id="buyEst2">≈ 0 tokens (estimate)</small>
+            </div>
+          </div>
+          <p class="panel-foot">The marker shows where your optional first buy lands on the curve. The full 79.31% must sell before graduation — a first buy moves the starting point, never the rules.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>FEE DISTRIBUTION</span><span class="lock-tag">&#128274; PROTOCOL FIXED</span></div>
+          <div class="fee-top"><span class="fee-total">1%</span><span class="fee-total-k">TOTAL TRADE FEE — THE ONLY FEE IN THE SYSTEM.<br>NO LAUNCH FEE, NO LISTING FEE.</span></div>
+          <div class="fee-block">
+            <div class="fee-row-head"><span>ON THE CURVE</span><span class="mono">per trade, while the curve is open</span></div>
+            <div class="fee-bar"><div class="fb-seg seg-creator" style="width:60%"><span>Creator 0.6%</span></div><div class="fb-seg seg-platform" style="width:40%"><span>Platform 0.4%</span></div></div>
+            <p class="fee-note">Your 0.6% is paid to your wallet on every trade — this replaces a creator allocation entirely.</p>
+          </div>
+          <div class="fee-block">
+            <div class="fee-row-head"><span>AFTER GRADUATION — EKUBO POOL</span><span class="mono">per trade, once trading moves to the pool</span></div>
+            <div class="fee-bar"><div class="fb-seg seg-lp" style="width:60%"><span>Liquidity providers 0.6%</span></div><div class="fb-seg seg-creator" style="width:20%"><span>Creator 0.2%</span></div><div class="fb-seg seg-platform" style="width:20%"><span>Platform 0.2%</span></div></div>
+            <p class="fee-note">After graduation the same 1% mostly rewards the liquidity providers who keep the market deep.</p>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-ghost-d" data-back>&#8592; Identity</button>
+          <button class="btn-cobalt" data-next>Continue to Configuration <span class="arr">&#8594;</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 3 · CONFIGURATION -->
+      <section class="step" data-panel="2" hidden>
+        <div class="step-head">
+          <div class="micro-label sm cobalt">STAGE 03 — CONFIGURATION</div>
+          <h2 class="step-h">Fair launch, <em>set in the open.</em></h2>
+          <p class="step-sub">The only choice that is truly yours is your own first buy. Everything protective is a protocol default — visible here, locked, and identical for every launch on the pad.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>CREATOR FIRST BUY</span><span class="panel-note">OPTIONAL · YOUR ONLY ECONOMIC CHOICE</span></div>
+          <div class="fb-grid">
+            <div>
+              <div class="fb-amount"><input id="f-buy" type="text" inputmode="decimal" placeholder="0.00"><span class="unit lg">STRK</span></div>
+              <input type="range" id="f-buy-range" min="0" max="5" step="0.05" value="0">
+              <div class="fb-scale mono"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 STRK</span></div>
+              <div class="f-msg" data-msg="buy"></div>
+            </div>
+            <div class="fb-side">
+              <div class="kv"><span>You receive (estimate)</span><b id="buyEst">≈ 0 tokens</b></div>
+              <div class="kv"><span>Share of total supply</span><b id="buyShare">0.00%</b></div>
+              <div class="kv"><span>Window</span><b>5 minutes after launch — creator only</b></div>
+              <div class="kv"><span>Hard cap</span><b>79% of supply, enforced by the contract</b></div>
+            </div>
+          </div>
+          <p class="panel-foot">For up to five minutes after launch, only you can trade. The token opens to everyone the moment you buy — or when the window lapses. Leave at 0 to launch without buying. The estimate uses the curve's virtual reserves and is labelled an estimate everywhere it appears.</p>
+        </div>
+
+        <div class="cfg-rows">
+          <div class="cfg-row">
+            <div class="cfg-l"><b>Anti-bot protection</b><span>Sniper and bundle resistance applied to the first blocks of every launch, identically for all tokens.</span></div>
+            <div class="cfg-r"><span class="toggle on locked" aria-hidden="true"><span class="tg-knob"></span></span><span class="lock-tag">ON · PROTOCOL DEFAULT</span></div>
+          </div>
+          <div class="cfg-row">
+            <div class="cfg-l"><b>Bonding curve</b><span>Constant-product curve over protocol-set virtual reserves. Price is a function of the curve — no oracle, no admin pricing.</span></div>
+            <div class="cfg-r"><span class="lock-tag">&#128274; FIXED</span></div>
+          </div>
+          <div class="cfg-row">
+            <div class="cfg-l"><b>Graduation</b><span>Automatic the moment 5 STRK has been raised on the curve (testnet placeholder). No manual trigger, no creator discretion.</span></div>
+            <div class="cfg-r"><span class="lock-tag">&#128274; AUTOMATIC</span></div>
+          </div>
+          <div class="cfg-row">
+            <div class="cfg-l"><b>Liquidity lock</b><span>At graduation the reserve and the raised STRK move to Ekubo and the LP position is locked forever. It cannot be withdrawn — by you, or by Starkpad.</span></div>
+            <div class="cfg-r"><span class="lock-tag">&#128274; LOCKED FOREVER</span></div>
+          </div>
+          <div class="cfg-row">
+            <div class="cfg-l"><b>Trading fee</b><span>1% on every trade — 0.4% platform / 0.6% creator on the curve; 0.2% / 0.2% / 0.6% LP after graduation. Set in Tokenomics.</span></div>
+            <div class="cfg-r"><span class="lock-tag">&#128274; FIXED</span></div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-ghost-d" data-back>&#8592; Tokenomics</button>
+          <button class="btn-cobalt" data-next>Continue to Preview <span class="arr">&#8594;</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 4 · PREVIEW -->
+      <section class="step" data-panel="3" hidden>
+        <div class="step-head">
+          <div class="micro-label sm cobalt">STAGE 04 — PREVIEW</div>
+          <h2 class="step-h">The page the market <em>will see.</em></h2>
+          <p class="step-sub">This is your token's trading page exactly as it will render at launch — branding, layout and tokenomics live from your inputs. Market figures are placeholders: no trades exist yet, and the preview never pretends otherwise.</p>
+        </div>
+        <div id="previewLarge"></div>
+        <div class="step-nav">
+          <button class="btn-ghost-d" data-back>&#8592; Configuration</button>
+          <button class="btn-cobalt" data-next>Continue to Deploy <span class="arr">&#8594;</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 5 · DEPLOY -->
+      <section class="step" data-panel="4" hidden>
+        <div class="step-head">
+          <div class="micro-label sm cobalt">STAGE 05 — DEPLOY</div>
+          <h2 class="step-h">Review, then <em>sign once.</em></h2>
+          <p class="step-sub">A deployment is a financial transaction. Everything the contract will do is printed here first — configuration, costs, and the simulation that checked them.</p>
+        </div>
+        <div id="deployIssues"></div>
+        <div class="panel">
+          <div class="panel-head"><span>CONFIGURATION</span><span class="panel-note">AS IT WILL BE WRITTEN ON-CHAIN</span></div>
+          <div id="reviewTable"></div>
+        </div>
+        <div class="deploy-grid">
+          <div class="panel">
+            <div class="panel-head"><span>COSTS</span><span class="panel-note">SEPOLIA ESTIMATES</span></div>
+            <div id="costTable"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span>CONTRACT &amp; SIMULATION</span></div>
+            <div class="contract-p">
+              <p>The factory deploys an <b>isolated sale contract for this token alone</b> — a fault in one sale cannot reach another token's funds. Sale contracts contain <b>no admin-withdraw function</b>; fees forward automatically, so little value ever sits in the contract.</p>
+              <div class="sim-row" id="simRow"><span class="sim-dot"></span><span id="simText">Simulation — passed · Sepolia preview. Calldata builds cleanly against the factory interface.</span></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-deploy" id="btnDeploy">Deploy token <span class="arr">&#8594;</span></button>
+        <p class="deploy-fine">In this studio preview the deploy runs as a simulation only — no wallet opens, nothing is signed, nothing is deployed. The real signature arrives with the Sepolia contract phase.</p>
+        <div class="step-nav">
+          <button class="btn-ghost-d" data-back>&#8592; Preview</button>
+          <span></span>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT: live preview + summary -->
+    <aside class="ws-rail" id="wsRail">
+      <div class="rail-k">LIVE PREVIEW</div>
+      <div id="previewRail"></div>
+      <div class="rail-k">LAUNCH SUMMARY</div>
+      <div class="summary" id="summaryCard"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- ================= SIMULATION OVERLAY ================= -->
+<div id="simOverlay" hidden>
+  <div class="sim-card">
+    <div id="simStage"></div>
+  </div>
+</div>
+
+<input type="file" id="filePick" accept="image/*" hidden>
+<script src="js/studio.js"></script>
+</body>
+</html>

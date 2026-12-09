@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARKPAD — The Starknet Launchpad</title>
+<meta name="description" content="STARKPAD (codename) — a token launchpad on Starknet. Fixed supply, a public bonding curve, liquidity that locks itself. Starknet Sepolia preview, demo data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233B6DFF'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23F2EEE3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+<div id="siteHead"></div>
+
+<main class="wrap">
+
+  <!-- ================= LIVE MARKET HERO ================= -->
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-head" id="heroHead"><!-- filled by home.js --></div>
+      <div class="hero-chartwrap">
+        <canvas id="heroChart"></canvas>
+        <div class="tf-chips" id="tfChips">
+          <button data-tf="24h">24H</button>
+          <button data-tf="7d" class="active">7D</button>
+          <button data-tf="30d">30D</button>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats"><!-- filled by home.js --></div>
+    </div>
+
+    <aside class="hero-rail">
+      <div class="micro rail-label">The pad in numbers <span class="demotag">Demo data</span></div>
+      <div id="padStats"><!-- filled by home.js --></div>
+      <div class="launch-block">
+        <h3>Launch a token</h3>
+        <p>Fixed supply. Zero creator allocation. Liquidity that locks itself.</p>
+        <a class="btn-mint" href="launch/">Open Launch Studio <span class="arr">&rarr;</span></a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ================= TRENDING INDEX ================= -->
+  <section class="section">
+    <div class="sec-head">
+      <div>
+        <div class="micro">The index</div>
+        <h2 class="sec-h">Trending on <em>the pad</em></h2>
+      </div>
+      <a class="sec-link" href="discover.html">Full board &rarr;</a>
+    </div>
+    <div class="table-scroll">
+      <table class="index-table" id="trendTable">
+        <thead><tr>
+          <th>#</th><th>Token</th><th class="num">Price</th><th class="num">1H</th>
+          <th class="num">Market cap</th><th class="num">Volume</th><th>Curve</th><th class="num">Last 24h</th>
+        </tr></thead>
+        <tbody><!-- filled by home.js --></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVITY + GRADUATION ================= -->
+  <section class="duo">
+    <div class="duo-col">
+      <div class="sec-head">
+        <div>
+          <div class="micro">Live activity</div>
+          <h2 class="sec-h sm">The <em>tape</em></h2>
+        </div>
+        <span class="pill live">Live feed</span>
+      </div>
+      <div class="tape" id="tapeList"><!-- filled by home.js --></div>
+    </div>
+    <div class="duo-col">
+      <div class="sec-head">
+        <div>
+          <div class="micro">Closest to graduation</div>
+          <h2 class="sec-h sm">Almost <em>there</em></h2>
+        </div>
+      </div>
+      <div id="gradList"><!-- filled by home.js --></div>
+      <p class="proof-note grad-note">At 5 STRK raised (testnet placeholder), the token graduates to Ekubo — LP locked forever.</p>
+    </div>
+  </section>
+
+  <!-- ================= THE SPLIT ================= -->
+  <section class="split">
+    <div class="split-left">
+      <div class="micro">The split — locked by the contract</div>
+      <div class="split-big">1<em>%</em></div>
+      <p class="split-sub">One fee on every trade. No hidden cuts, no admin withdrawal — the split below is the whole economics of the pad.</p>
+    </div>
+    <div class="split-mid">
+      <div class="split-group">
+        <div class="micro">On the curve</div>
+        <div class="split-row"><span>Platform</span><b class="mono">0.4%</b></div>
+        <div class="split-row"><span>Creator</span><b class="mono">0.6%</b></div>
+      </div>
+      <div class="split-group">
+        <div class="micro">After graduation — Ekubo pool</div>
+        <div class="split-row"><span>Platform</span><b class="mono">0.2%</b></div>
+        <div class="split-row"><span>Creator</span><b class="mono">0.2%</b></div>
+        <div class="split-row"><span>Liquidity providers</span><b class="mono">0.6%</b></div>
+      </div>
+    </div>
+    <div class="split-right">
+      <div class="micro">Locked terms — every launch</div>
+      <div class="terms-box">
+        <div class="tm-row"><span class="tm-k">Total supply</span><span class="tm-v">1,000,000,000 fixed</span></div>
+        <div class="tm-row"><span class="tm-k">Sold on curve</span><span class="tm-v">79.31%</span></div>
+        <div class="tm-row"><span class="tm-k">Pool reserve</span><span class="tm-v">20.69%</span></div>
+        <div class="tm-row"><span class="tm-k">Creator allocation</span><span class="tm-v">0 tokens</span></div>
+        <div class="tm-row"><span class="tm-k">Creator first buy</span><span class="tm-v">5 min window · max 79%</span></div>
+        <div class="tm-row"><span class="tm-k">Graduation</span><span class="tm-v">5 STRK — testnet placeholder</span></div>
+        <div class="tm-row"><span class="tm-k">At graduation</span><span class="tm-v">Ekubo pool · LP locked forever</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="siteFoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
